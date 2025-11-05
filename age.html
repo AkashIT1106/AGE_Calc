@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Age Calculator</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      margin-top: 50px;
+      width: 350px;
+      text-align: center;
+      border: 4px solid black;
+      padding: 20px;
+    }
+    hr {
+      border-top: 2px solid black;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Age Finder</h1><hr><br>
+    <label>Birth Date:</label><br>
+    <input type="date" id="birthday" style="width: 200px;height: 40px;"><br><br>
+    <label>Check Age On (optional):</label><br>
+    <input type="date" id="userdate" style="width: 200px;height: 40px;"><br><br>
+    <button onclick="calculateAge()" style="width: 200px;height: 50px;background-color: blueviolet;color: beige;">Check Age</button><br><br>
+  </div>
+  <script>
+    function calculateAge() {
+      const birthday = document.getElementById("birthday").value;
+      if (!birthday) {
+        alert("Please enter your birth date.");
+        return; 
+      }
+      const birthDate = new Date(birthday);
+      let targetDate;
+      const userDateValue = document.getElementById("userdate").value;
+      if (userDateValue) {
+        targetDate = new Date(userDateValue);
+      } else {
+        targetDate = new Date();
+      }
+      let y = targetDate.getFullYear() - birthDate.getFullYear();
+      let m = targetDate.getMonth() - birthDate.getMonth();
+      let d = targetDate.getDate() - birthDate.getDate();
+
+      if (d < 0) {
+        const lastMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);
+        d=d+ lastMonth.getDate();
+        m--;
+      }
+      if (m < 0) {
+        y--;
+        m=m+ 12;
+      }
+      alert(`You are ${y} years, ${m} months, and ${d} days old.`);
+    }
+  </script>
+</body>
+</html>
